@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en" data-level="beginner">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Mastery Guide — FSP Edition</title>
+<!-- No external font requests — system font stack only (privacy + offline safe) -->
+<style>
+  :root {
+    --coral: #E8714A;
+    --coral-light: #F59474;
+    --coral-dark: #C85A35;
+    --dark: #0F172A;
+    --surface: #1E293B;
+    --surface2: #334155;
+    --light: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --green: #10B981;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+    --amber: #F59E0B;
+    --pink: #EC4899;
+    --teal: #14B8A6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand { color: var(--coral); font-weight: 800; font-size: 1rem; letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.75rem; font-weight: 500; padding: 0.35rem 0.75rem;
+    border-radius: 6px; transition: all 0.15s;
+  }
+  .nav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .level-toggle { display: flex; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 3px; gap: 2px; }
+  .level-btn {
+    border: none; cursor: pointer; border-radius: 6px;
+    padding: 0.3rem 0.8rem; font-size: 0.7rem; font-weight: 600;
+    color: rgba(255,255,255,0.5); background: transparent; transition: all 0.2s;
+    font-family: inherit;
+  }
+  .level-btn.active { background: var(--coral); color: white; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1040 50%, #0d2137 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(232,113,74,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(139,92,246,0.08) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(232,113,74,0.15); border: 1px solid rgba(232,113,74,0.3);
+    color: var(--coral-light); border-radius: 100px;
+    font-size: 0.7rem; font-weight: 600; padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900;
+    color: white; letter-spacing: -1.5px; line-height: 1.1;
+    margin-bottom: 1rem; position: relative;
+  }
+  .hero h1 span { color: var(--coral); }
+  .hero p {
+    color: rgba(255,255,255,0.55); font-size: 1.05rem; font-weight: 400;
+    max-width: 560px; margin: 0 auto 2.5rem; position: relative;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    position: relative;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 2rem; font-weight: 800; color: white; line-height: 1; }
+  .hero-stat .num span { color: var(--coral); }
+  .hero-stat .label { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 500; margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-tag {
+    display: inline-block; background: rgba(232,113,74,0.1); color: var(--coral);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800;
+    color: var(--dark); letter-spacing: -0.5px; margin-bottom: 0.5rem;
+  }
+  .section-header p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+  /* ─── DIVIDER ─── */
+  .divider { background: var(--border); height: 1px; margin: 0; }
+
+  /* ─── MODE CARDS ─── */
+  .modes-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem;
+  }
+  .mode-card {
+    background: white; border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .mode-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .mode-header {
+    padding: 1.25rem 1.5rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .mode-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .mode-meta { flex: 1; }
+  .mode-name { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; }
+  .mode-title { font-size: 1.05rem; font-weight: 700; color: var(--dark); line-height: 1.2; }
+  .mode-badge {
+    font-size: 0.6rem; font-weight: 700; padding: 0.2rem 0.6rem;
+    border-radius: 100px; letter-spacing: 0.05em; text-transform: uppercase;
+    align-self: flex-start;
+  }
+  .badge-starter { background: #DCFCE7; color: #15803D; }
+  .badge-power   { background: #DBEAFE; color: #1D4ED8; }
+  .badge-pro     { background: #F3E8FF; color: #7C3AED; }
+
+  .mode-body { padding: 0 1.5rem 1.5rem; }
+  .mode-desc { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.55; }
+
+  details.mode-detail { border-top: 1px solid var(--border); }
+  details.mode-detail summary {
+    padding: 0.75rem 0; cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.75rem; font-weight: 600; color: var(--coral);
+    user-select: none;
+  }
+  details.mode-detail summary::after { content: '↓'; transition: transform 0.2s; }
+  details.mode-detail[open] summary::after { transform: rotate(180deg); }
+  details.mode-detail summary::-webkit-details-marker { display: none; }
+
+  .detail-inner { padding: 0.75rem 0 0.5rem; }
+  .detail-inner h5 { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; margin-top: 0.75rem; }
+  .detail-inner h5:first-child { margin-top: 0; }
+  .detail-inner p, .detail-inner li { font-size: 0.82rem; color: var(--text); line-height: 1.55; }
+  .detail-inner ul { padding-left: 1.1rem; }
+  .detail-inner code {
+    background: #F1F5F9; color: var(--coral-dark); font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; padding: 0.15rem 0.4rem; border-radius: 4px;
+  }
+
+  .fsp-use-case {
+    background: linear-gradient(135deg, rgba(232,113,74,0.06), rgba(232,113,74,0.02));
+    border: 1px solid rgba(232,113,74,0.15); border-radius: 10px;
+    padding: 0.75rem 1rem; margin-top: 0.75rem;
+    font-size: 0.8rem; color: var(--text);
+  }
+  .fsp-use-case strong { color: var(--coral); display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+
+  /* Level visibility */
+  [data-level="beginner"] .adv-only { display: none; }
+  [data-level="beginner"] .int-only  { display: none; }
+  [data-level="intermediate"] .adv-only { display: none; }
+  [data-level="advanced"] .beg-only { display: none; }
+
+  /* ─── MATRIX ─── */
+  .matrix-section { background: var(--dark); padding: 4rem 2rem; }
+  .matrix-section .section-header h2 { color: white; }
+  .matrix-section .section-tag { background: rgba(232,113,74,0.2); }
+  .role-filter { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .role-btn {
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.6); border-radius: 8px; padding: 0.4rem 1rem;
+    font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    font-family: inherit;
+  }
+  .role-btn:hover, .role-btn.active {
+    background: var(--coral); border-color: var(--coral); color: white;
+  }
+  .matrix-table-wrap { overflow-x: auto; border-radius: 16px; }
+  .matrix-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--surface); border-radius: 16px; overflow: hidden;
+    font-size: 0.78rem;
+  }
+  .matrix-table th {
+    background: var(--surface2); color: rgba(255,255,255,0.5);
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.75rem 1rem; text-align: left; white-space: nowrap;
+  }
+  .matrix-table td { padding: 0.9rem 1rem; border-top: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.8); vertical-align: top; }
+  .matrix-table tr[data-role] { transition: opacity 0.2s; }
+  .matrix-table tr[data-role].hidden { display: none; }
+  .matrix-table td:first-child { font-weight: 700; color: white; white-space: nowrap; }
+  .matrix-dot {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    color: rgba(255,255,255,0.6); font-size: 0.72rem;
+  }
+  .matrix-dot .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+
+  /* ─── RECIPES ─── */
+  .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .recipe-card {
+    background: white; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .recipe-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  .recipe-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .recipe-num {
+    width: 32px; height: 32px; border-radius: 8px; background: var(--coral);
+    color: white; font-weight: 800; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .recipe-title { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+  .recipe-subtitle { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+  .recipe-modes { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .recipe-mode-tag {
+    background: #F1F5F9; color: var(--surface2); border-radius: 6px;
+    font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.5rem; letter-spacing: 0.05em;
+  }
+  .recipe-steps { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .recipe-steps li {
+    display: flex; gap: 0.75rem; font-size: 0.8rem; color: var(--text);
+    padding: 0.6rem 0.75rem; background: #F8FAFC; border-radius: 8px;
+  }
+  .recipe-steps li .step-num {
+    font-weight: 700; color: var(--coral); font-size: 0.7rem; min-width: 20px; margin-top: 0.1rem;
+  }
+  .recipe-time { font-size: 0.7rem; color: var(--muted); margin-top: 0.75rem; font-weight: 500; }
+
+  /* ─── FORECAST ─── */
+  .forecast-section { background: linear-gradient(180deg, #F8FAFC 0%, white 100%); }
+  .forecast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  @media (max-width: 768px) { .forecast-grid { grid-template-columns: 1fr; } }
+  .forecast-card { border-radius: 16px; padding: 1.75rem; position: relative; overflow: hidden; }
+  .forecast-near  { background: #ECFDF5; border: 1px solid #A7F3D0; }
+  .forecast-mid   { background: #EFF6FF; border: 1px solid #BAE6FD; }
+  .forecast-far   { background: #FAF5FF; border: 1px solid #DDD6FE; }
+  .forecast-horizon {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .forecast-near .forecast-horizon  { color: #059669; }
+  .forecast-mid  .forecast-horizon  { color: #2563EB; }
+  .forecast-far  .forecast-horizon  { color: #7C3AED; }
+  .forecast-card h3 { font-size: 1rem; font-weight: 800; color: var(--dark); margin-bottom: 0.25rem; }
+  .forecast-card .timeframe { font-size: 0.72rem; color: var(--muted); margin-bottom: 1rem; font-weight: 500; }
+  .forecast-items { display: flex; flex-direction: column; gap: 0.6rem; }
+  .forecast-item { display: flex; gap: 0.75rem; font-size: 0.82rem; color: var(--text); }
+  .forecast-icon { font-size: 0.95rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .forecast-item strong { display: block; font-size: 0.82rem; font-weight: 600; color: var(--dark); }
+  .forecast-item span { font-size: 0.75rem; color: var(--muted); }
+
+  /* ─── TRACKER ─── */
+  .tracker-section { background: var(--dark); padding: 4rem 2rem; }
+  .tracker-section .section-header h2 { color: white; }
+  .tracker-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+  .proficiency-score {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1rem 2rem; text-align: center;
+  }
+  .score-num { font-size: 2.5rem; font-weight: 900; color: var(--coral); line-height: 1; }
+  .score-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+  .tracker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .tracker-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .tracker-mode { font-size: 0.65rem; font-weight: 700; color: var(--coral); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .tracker-checks { display: flex; flex-direction: column; gap: 0.5rem; }
+  .tracker-check { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; }
+  .tracker-check input[type="checkbox"] { accent-color: var(--coral); width: 15px; height: 15px; flex-shrink: 0; margin-top: 0.1rem; cursor: pointer; }
+  .tracker-check label { font-size: 0.78rem; color: rgba(255,255,255,0.7); cursor: pointer; line-height: 1.4; }
+  .tracker-reset {
+    background: none; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.4);
+    border-radius: 8px; padding: 0.4rem 1rem; font-size: 0.72rem; cursor: pointer;
+    font-family: inherit; transition: all 0.2s;
+  }
+  .tracker-reset:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.6); }
+
+  /* ─── ECOSYSTEM ─── */
+  .ecosystem-section { padding: 4rem 2rem; background: white; }
+  .ecosystem-tabs { display: flex; gap: 0.25rem; background: #F1F5F9; border-radius: 12px; padding: 4px; margin-bottom: 2.5rem; }
+  .eco-tab {
+    flex: 1; border: none; background: transparent; cursor: pointer;
+    padding: 0.6rem 1rem; border-radius: 9px; font-size: 0.78rem; font-weight: 600;
+    color: var(--muted); transition: all 0.2s; font-family: inherit;
+  }
+  .eco-tab.active { background: white; color: var(--dark); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .eco-panel { display: none; }
+  .eco-panel.active { display: block; }
+
+  /* Skills */
+  .skills-search {
+    width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 0.875rem; outline: none; margin-bottom: 1.5rem;
+    font-family: inherit; color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .skills-search:focus { border-color: var(--coral); }
+  .skill-category-filter { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .cat-btn {
+    border: 1px solid var(--border); background: white; border-radius: 8px;
+    padding: 0.35rem 0.85rem; font-size: 0.7rem; font-weight: 600;
+    color: var(--muted); cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .cat-btn:hover, .cat-btn.active { background: var(--coral); border-color: var(--coral); color: white; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+  .skill-card {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.875rem 1rem; cursor: default;
+    transition: all 0.15s;
+  }
+  .skill-card:hover { border-color: var(--coral); background: rgba(232,113,74,0.04); }
+  .skill-card.hidden { display: none; }
+  .skill-cmd { font-size: 0.65rem; font-family: 'JetBrains Mono', monospace; color: var(--coral); font-weight: 500; margin-bottom: 0.25rem; }
+  .skill-name { font-size: 0.82rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; }
+  .skill-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .skill-cat-tag {
+    display: inline-block; margin-top: 0.4rem;
+    font-size: 0.6rem; font-weight: 700; padding: 0.15rem 0.45rem;
+    border-radius: 4px; letter-spacing: 0.05em;
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding: 1rem 0; }
+  .timeline::before { content: ''; position: absolute; left: 80px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { display: flex; gap: 1.5rem; margin-bottom: 1.25rem; align-items: flex-start; }
+  .timeline-time { width: 70px; text-align: right; font-size: 0.7rem; font-weight: 700; color: var(--muted); padding-top: 0.15rem; flex-shrink: 0; }
+  .timeline-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 0.2rem; position: relative; z-index: 1; }
+  .timeline-content { flex: 1; }
+  .timeline-title { font-size: 0.875rem; font-weight: 700; color: var(--dark); }
+  .timeline-desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+  .timeline-freq {
+    display: inline-block; margin-top: 0.3rem;
+    font-size: 0.6rem; font-weight: 700; padding: 0.15rem 0.5rem;
+    border-radius: 4px; background: #F1F5F9; color: var(--muted);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* Flow diagram */
+  .flow-diagram { background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+  .flow-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .flow-node {
+    border-radius: 10px; padding: 0.6rem 1rem;
+    font-size: 0.75rem; font-weight: 600; text-align: center; min-width: 100px;
+  }
+  .flow-arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+  .flow-user   { background: var(--dark); color: white; }
+  .flow-hook   { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #92400E; }
+  .flow-claude { background: rgba(232,113,74,0.12); border: 1px solid rgba(232,113,74,0.3); color: var(--coral-dark); }
+  .flow-out    { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #065F46; }
+  .flow-mcp    { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: #1E40AF; }
+  .hooks-table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-size: 0.8rem; }
+  .hooks-table th { background: #F1F5F9; color: var(--muted); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.6rem 0.75rem; text-align: left; }
+  .hooks-table td { padding: 0.7rem 0.75rem; border-top: 1px solid var(--border); vertical-align: top; }
+  .hooks-table code { background: #F1F5F9; color: var(--coral-dark); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0.1rem 0.35rem; border-radius: 4px; }
+
+  /* How-to guide */
+  .howto-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .howto-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .howto-step-num { font-size: 0.65rem; font-weight: 800; color: var(--coral); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .howto-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+  .howto-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+  .howto-card code { background: #E2E8F0; color: var(--coral-dark); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; padding: 0.15rem 0.4rem; border-radius: 4px; }
+
+  /* ─── QUICK REF ─── */
+  .quickref-section { background: var(--light); }
+  .quickref-table { width: 100%; border-collapse: collapse; background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); font-size: 0.82rem; }
+  .quickref-table th { background: var(--dark); color: rgba(255,255,255,0.6); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.85rem 1rem; text-align: left; }
+  .quickref-table td { padding: 0.85rem 1rem; border-top: 1px solid var(--border); vertical-align: middle; }
+  .quickref-table tr:hover td { background: #FAFAFA; }
+  .quickref-table td:first-child { font-weight: 700; color: var(--dark); }
+  .quickref-table code { background: #F1F5F9; color: var(--coral-dark); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  .print-btn {
+    border: 1px solid var(--border); background: white; border-radius: 10px;
+    padding: 0.6rem 1.25rem; font-size: 0.8rem; font-weight: 600;
+    color: var(--text); cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; gap: 0.4rem; transition: all 0.2s;
+  }
+  .print-btn:hover { background: var(--dark); color: white; border-color: var(--dark); }
+
+  /* ─── FOOTER ─── */
+  footer { background: var(--dark); padding: 2rem; text-align: center; }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.75rem; }
+  footer strong { color: var(--coral); }
+
+  /* ─── PRINT ─── */
+  @media print {
+    nav, .hero, .matrix-section, .recipes-grid, .forecast-section,
+    .tracker-section, .ecosystem-section, footer, .print-btn { display: none !important; }
+    .quickref-section { padding: 1rem !important; }
+    .section-header { margin-bottom: 1rem !important; }
+    .quickref-table { font-size: 0.75rem; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .modes-grid { grid-template-columns: 1fr; }
+    .forecast-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .eco-tab { font-size: 0.65rem; padding: 0.5rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">⚡ Claude FSP Guide</div>
+  <div class="nav-links">
+    <a href="#modes">10 Modes</a>
+    <a href="#matrix">By Role</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#forecast">Future</a>
+    <a href="#tracker">Tracker</a>
+    <a href="#ecosystem">FSP Stack</a>
+    <a href="#quickref">Quick Ref</a>
+  </div>
+  <div class="level-toggle">
+    <button class="level-btn active" onclick="setLevel('beginner',this)">Beginner</button>
+    <button class="level-btn" onclick="setLevel('intermediate',this)">Intermediate</button>
+    <button class="level-btn" onclick="setLevel('advanced',this)">Advanced</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 FSP Internal Training · May 2026</div>
+  <h1>Master <span>Claude</span> at Work</h1>
+  <p>Every mode. Every use case. The FSP automation stack. Your personal improvement path — from 1% to 100%.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num"><span>10</span></div><div class="label">Claude Modes</div></div>
+    <div class="hero-stat"><div class="num"><span>279</span></div><div class="label">FSP Skills</div></div>
+    <div class="hero-stat"><div class="num"><span>10</span></div><div class="label">Auto Loops</div></div>
+    <div class="hero-stat"><div class="num"><span>3</span></div><div class="label">Live Connections</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 1 — 10 MODES
+════════════════════════════════════════════════════ -->
+<div id="modes" style="background: #F8FAFC; padding: 4rem 2rem;">
+<div style="max-width:1200px; margin:0 auto;">
+  <div class="section-header">
+    <div class="section-tag">The Foundation</div>
+    <h2>Claude's 10 Modes — Command Center</h2>
+    <p>Every capability Claude has. Use the level toggle above to control how much detail you see.</p>
+  </div>
+  <div class="modes-grid">
+
+    <!-- CHAT -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#FFF7ED;">💬</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 01</div>
+          <div class="mode-title">Chat — Think Deeper</div>
+        </div>
+        <span class="mode-badge badge-starter">Starter</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Type a question, problem, or rough idea. Claude helps you think it through — analysis, planning, research, decisions.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Professionals who write, decide, research, or solve problems at work.</p>
+            <h5>Pro Tip</h5><p>Turn on <strong>Extended Thinking</strong> for complex prompts — the answer gets much deeper.</p>
+            <h5>Starter prompt</h5><p><code>"Help me think through [problem]. What are the key considerations?"</code></p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <h5>Workflow pattern</h5>
+            <ul>
+              <li>Use multi-turn chat to build toward a decision — don't try to ask everything in one prompt</li>
+              <li>Ask Claude to steelman the opposite view before you commit</li>
+              <li>Use <code>"Think step by step before answering"</code> to unlock deeper reasoning</li>
+            </ul>
+            <h5>Extended Thinking</h5><p>Available in Claude.ai — toggle it on for strategy, legal, financial, or technical reasoning. Response slows but quality jumps ~40%.</p>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Prompt architecture</h5>
+            <ul>
+              <li>Role + Context + Task + Format + Constraints = optimal prompt</li>
+              <li>Use XML tags (<code>&lt;context&gt;</code>, <code>&lt;task&gt;</code>) for complex multi-part prompts</li>
+              <li>Chain reasoning: first ask for analysis, then ask for options, then ask for recommendation</li>
+            </ul>
+            <h5>API hook</h5><p>Claude 3.5 Sonnet via <code>/council</code> skill or direct API — enable <code>thinking: {type: "enabled", budget_tokens: 8000}</code> for extended reasoning.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          Weekly strategy planning: "Review this week's KPIs and help me identify the top 3 decisions I need to make before Friday."
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#F0FDF4;">📁</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 02</div>
+          <div class="mode-title">Projects — Remember Context</div>
+        </div>
+        <span class="mode-badge badge-starter">Starter</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Save your files and instructions once. Claude remembers your context so you never start from scratch on recurring work.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Coaches, consultants, creators, and teams doing repeat work each week.</p>
+            <h5>Pro Tip</h5><p>Create one Project per recurring task. Don't make one giant Project.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <h5>Project setup</h5>
+            <ul>
+              <li>Add your company overview, brand voice, and team bios as Project context</li>
+              <li>Add your most-used templates as files — Claude will apply them automatically</li>
+              <li>Create separate Projects for: Client Work, Internal Ops, Marketing, Sales</li>
+            </ul>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Context engineering</h5><p>Projects use a system prompt injection. Structure it as: Role → Company → Rules → Constraints → Examples. CLAUDE.md files in Claude Code serve the same purpose with per-directory override.</p>
+            <h5>IJFW Memory layer</h5><p>At FSP, IJFW provides cross-session memory (<code>mcp__ijfw-memory__*</code>) that persists beyond Projects — think of it as memory that follows you across all chats.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          "Weekly Client Reports" Project — contains client brief, brand voice, report template, and KPI definitions. Every Monday: paste metrics, get formatted report.
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTIFACTS -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#FFF1F2;">🔧</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 03</div>
+          <div class="mode-title">Artifacts — Build Tools</div>
+        </div>
+        <span class="mode-badge badge-power">Power</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Claude builds working tools inside the chat — trackers, calculators, dashboards, and templates you can use right away.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Professionals who need a working tool, not just instructions for building one.</p>
+            <h5>Pro Tip</h5><p>Ask for changes after it builds: "Add a column," "Add dark mode." It updates live.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <h5>What you can build in one prompt</h5>
+            <ul>
+              <li>Lead tracking dashboard (HTML/CSS with filters)</li>
+              <li>Budget calculator with live formulas</li>
+              <li>Client onboarding checklist with progress bars</li>
+              <li>A/B test comparison tables with winner logic</li>
+              <li>Email template with variable placeholders</li>
+            </ul>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Artifact types</h5><p>HTML (interactive), React (stateful), SVG (diagrams), Markdown (docs), Code (any language). Combine with <code>localStorage</code> for persistence.</p>
+            <h5>Iteration pattern</h5><p>Describe → See artifact → Refine in 2–3 iteration cycles. Each refinement costs ~20% the original. Use <code>/everything-claude-code:ui-demo</code> skill for structured UI iteration.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          Campaign performance tracker: "Build a dashboard where I can paste Meta ad metrics and see ROAS, CPC, and top/bottom performers highlighted."
+        </div>
+      </div>
+    </div>
+
+    <!-- COWORK -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#F0F9FF;">📄</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 04</div>
+          <div class="mode-title">Cowork — Create Documents</div>
+        </div>
+        <span class="mode-badge badge-starter">Starter</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Give Claude your files, voice, tone, and style. It creates finished Word docs, Excel sheets, and PDFs — not rough drafts.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Those who create documents often and want finished files, not rough drafts.</p>
+            <h5>Pro Tip</h5><p>Save "About Me" files first — Claude stops sounding generic fast.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <h5>Document workflows</h5>
+            <ul>
+              <li>SOPs: describe the process in plain English → Claude formats with steps, warnings, and checkboxes</li>
+              <li>Proposals: give bullet points → Claude writes full sections with client-specific language</li>
+              <li>Reports: paste data → Claude writes the narrative, highlights key insights</li>
+            </ul>
+            <h5>FSP Tools</h5><p>Use <code>anthropic-skills:pdf</code>, <code>:docx</code>, <code>:pptx</code>, <code>:xlsx</code> for finished deliverables with proper formatting, TOC, and page numbers.</p>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Output pipeline</h5>
+            <p>For high-volume doc generation: <code>anthropic-skills:docx</code> → Word template → mail merge. For PDFs with brand: pymupdf4llm for input, anthropic-skills:pdf for output. Chain with n8n for automated delivery.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          Weekly client status reports: save client brief + past reports as context, then "Write this week's status report based on the attached meeting notes."
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#FDF4FF;">⚙️</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 05</div>
+          <div class="mode-title">Skills — Personalize Output</div>
+        </div>
+        <span class="mode-badge badge-power">Power</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Teach Claude your voice once. It follows your rules, tone, and format every time — across every type of content.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Creators, coaches, teams, and brands needing consistent on-brand output.</p>
+            <h5>Pro Tip</h5><p>Build a Skill with your tone, client language, and format rules — then every output matches automatically.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <h5>Skills at FSP</h5><p>FSP has 279 installed skills. Type <code>/skill-name</code> in Claude Code to activate any. Each skill injects its own instructions before Claude responds — think of it as a specialist on demand.</p>
+            <h5>Key skills to start with</h5>
+            <ul>
+              <li><code>/brand-voice:enforce-voice</code> — consistent brand tone</li>
+              <li><code>/cold-email</code> — outreach that converts</li>
+              <li><code>/competitor-intel</code> — fast competitive research</li>
+              <li><code>/planning-and-task-breakdown</code> — structured project planning</li>
+            </ul>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Skill anatomy</h5><p>Each skill is a <code>SKILL.md</code> file injected as system context. FSP skills live at <code>~/.claude/skills/</code>. Build custom skills via <code>/skill-creator</code> or <code>anthropic-skills:skill-creator</code>.</p>
+            <h5>Skill routing</h5><p>The <code>skill-router.sh</code> hook fires on every prompt submit and auto-suggests the right skill. This is why Claude often starts with "I'll invoke /skill-name..."</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          <code>/brand-voice:enforce-voice</code> → every piece of marketing content matches FSP's tone without manual editing.
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTORS -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#F0FDF4;">🔗</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 06</div>
+          <div class="mode-title">Connectors — Connect Apps</div>
+        </div>
+        <span class="mode-badge badge-power">Power</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Link Slack, Google Drive, Notion, Gamma, and 50+ tools. Claude searches them in chat — no uploading required.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Teams with work spread across Slack, Drive, Notion, and other tools.</p>
+            <h5>Pro Tip</h5><p>Use Gamma connector to turn one prompt into finished presentation slides.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <h5>FSP active connections</h5>
+            <ul>
+              <li><strong>n8n</strong> — Claude can trigger and monitor automation workflows directly</li>
+              <li><strong>Nimble</strong> — web scraping, company research, lead enrichment on demand</li>
+              <li><strong>Gmail</strong> — email triage, search, draft creation (used in morning briefings)</li>
+              <li><strong>Google Calendar</strong> — scheduling, event context, meeting prep</li>
+            </ul>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>MCP architecture</h5><p>Connectors use the Model Context Protocol (MCP). Each server exposes tools (<code>mcp__server__tool_name</code>) that Claude calls natively. FSP MCP servers registered in <code>~/.claude/settings.json</code>.</p>
+            <h5>Adding new connectors</h5><p>Use <code>/mcp-management</code> skill or the <code>/mcp-builder</code> skill to scaffold a new MCP server. Restart Claude Code to activate.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          "Search my Gmail for all emails from [client] this month and summarize the key asks" — runs live via Gmail MCP, no copy-paste needed.
+        </div>
+      </div>
+    </div>
+
+    <!-- PLUGINS -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#FEFCE8;">🔌</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 07</div>
+          <div class="mode-title">Plugins — Extend Workflows</div>
+        </div>
+        <span class="mode-badge badge-power">Power</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">One-click packs add ready-made commands for Sales, Marketing, Legal, Data, and more. Type <code>/</code> to see all available.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Professionals who need fast posts, proposals, summaries, and analyses without building from scratch.</p>
+            <h5>Pro Tip</h5><p>Type <code>/</code> in any chat to see every command available. Browse before you build.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>FSP Plugin packs installed</summary>
+          <div class="detail-inner">
+            <ul>
+              <li><strong>Marketing pack</strong> — campaign-plan, content-creation, email-sequence, performance-report</li>
+              <li><strong>Sales pack</strong> — call-prep, draft-outreach, pipeline-review, competitive-intelligence</li>
+              <li><strong>Operations pack</strong> — process-doc, runbook, status-report, risk-assessment</li>
+              <li><strong>Data pack</strong> — analyze, write-query, data-visualization, build-dashboard</li>
+              <li><strong>Legal pack</strong> — review-contract, triage-nda, compliance-check</li>
+            </ul>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Plugin vs Skill</h5><p>Plugins (claude.ai) = pre-built integrations with 3rd party APIs. Skills (Claude Code) = local SKILL.md files injected as system prompts. FSP primarily uses Skills, not Plugins — far more powerful and customizable.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          <code>/marketing:campaign-plan</code> → full campaign strategy in structured format, ready for client presentation in &lt;2 minutes.
+        </div>
+      </div>
+    </div>
+
+    <!-- EXCEL -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#F0FDF4;">📊</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 08</div>
+          <div class="mode-title">Excel — Analyze Sheets</div>
+        </div>
+        <span class="mode-badge badge-starter">Starter</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">An Excel add-in that reads real formulas, tabs, and cell references — not flattened text. Claude sees your actual spreadsheet.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Finance and ops teams who need to fix, build, or explain spreadsheets fast.</p>
+            <h5>Pro Tip</h5><p>Install via: Insert → Get Add-ins → search "Claude by Anthropic." Open with Ctrl+Alt+C.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <ul>
+              <li>"Explain what this formula does and how to fix it if [X happens]"</li>
+              <li>"Build a revenue forecast model with 3 scenarios in a new tab"</li>
+              <li>"Find all hardcoded values in this sheet and flag them"</li>
+              <li>"Summarize this data and tell me the 3 most important trends"</li>
+            </ul>
+            <h5>Also works via Claude Code</h5><p>Use <code>anthropic-skills:xlsx</code> to generate or analyze Excel files without needing the add-in.</p>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Data pipeline</h5><p>For programmatic Excel work: <code>anthropic-skills:xlsx</code> generates <code>.xlsx</code> files via openpyxl. For Ramp spend data: <code>mcp__9842e6a0__load_spend_export</code> + xlsx skill → automated financial reports.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          Monthly spend review: export Ramp data → "Analyze by vendor category, flag anything over budget, and suggest 3 cost-reduction opportunities."
+        </div>
+      </div>
+    </div>
+
+    <!-- CODE -->
+    <div class="mode-card">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:#F8FAFC;">💻</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 09</div>
+          <div class="mode-title">Code — Build &amp; Ship</div>
+        </div>
+        <span class="mode-badge badge-pro">Pro</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Lives in your terminal. Reads your codebase, writes code, fixes bugs, and ships tasks — with full file system and tool access.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Developers and tech founders who want Claude to do the work, not just explain it.</p>
+            <h5>Pro Tip</h5><p>Start with: "Review this codebase and tell me what's broken." Then iterate.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <ul>
+              <li>Use <code>/gsd-do "task"</code> for any structured build task — it plans, executes, verifies</li>
+              <li>Use <code>/codex:rescue</code> when Claude Code gets stuck</li>
+              <li>Use <code>/everything-claude-code:code-review</code> before shipping any code</li>
+              <li>Use subagents (<code>Agent tool</code>) for parallel workstreams</li>
+            </ul>
+            <h5>GSD Framework</h5><p>FSP uses GSD (Get Stuff Done) — plan → execute → verify cycle built into Claude Code. Never build without it.</p>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Claude Code architecture</h5><p>Claude Code runs as a CLI (<code>claude</code>) with sandboxed Bash, file read/write, and MCP tool access. All custom hooks, skills, and memory are injected at session start via <code>settings.json</code>.</p>
+            <h5>Agent orchestration</h5><p>Use <code>Agent({subagent_type, prompt, model:"haiku"})</code> for parallel tasks. <code>haiku-enforcer.sh</code> enforces Haiku model for routine subagents — saves ~70% on token costs.</p>
+            <h5>IJFW Trident</h5><p><code>ijfw cross audit &lt;file&gt;</code> runs Codex + Gemini + Claude in parallel for independent code review — catches issues single-model review misses.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          "Build a Slack bot that monitors our Ramp spend daily and posts a summary to #finance every morning" — end-to-end in one session.
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN -->
+    <div class="mode-card" style="border: 2px solid rgba(232,113,74,0.3);">
+      <div class="mode-header">
+        <div class="mode-icon" style="background:linear-gradient(135deg,#FFF7ED,#FDF4FF);">🎨</div>
+        <div class="mode-meta">
+          <div class="mode-name">Mode 10 · NEW</div>
+          <div class="mode-title">Design — Create Visuals</div>
+        </div>
+        <span class="mode-badge badge-pro">Pro</span>
+      </div>
+      <div class="mode-body">
+        <p class="mode-desc">Claude helps plan design-ready layouts, wireframes, UI ideas, and brand systems — then hands off to Figma or code.</p>
+        <details class="mode-detail">
+          <summary>Beginner tips</summary>
+          <div class="detail-inner beg-only">
+            <h5>Best for</h5><p>Creators, marketers, and founders needing visuals, landing pages, or brand direction.</p>
+            <h5>Pro Tip</h5><p>Ask for sections, hierarchy, and flow first. Then refine piece by piece.</p>
+          </div>
+        </details>
+        <details class="mode-detail int-only">
+          <summary>Power patterns</summary>
+          <div class="detail-inner">
+            <ul>
+              <li>Use <code>/figma:figma-generate-design</code> to go prompt → Figma design</li>
+              <li>Use <code>/design-brief</code> to create a structured brief before any visual work</li>
+              <li>Use <code>/refero-design</code> to find reference screens before starting</li>
+              <li>Use <code>/design-tokens</code> to extract and document your design system</li>
+            </ul>
+            <h5>Liquid Glass Design</h5><p>FSP has <code>/everything-claude-code:liquid-glass-design</code> skill for generating Apple-style glassmorphism UI components.</p>
+          </div>
+        </details>
+        <details class="mode-detail adv-only">
+          <summary>Technical depth</summary>
+          <div class="detail-inner">
+            <h5>Design pipeline</h5><p>Prompt → <code>/design-brief</code> → <code>/figma:figma-generate-design</code> → <code>/figma:figma-implement-design</code> → code. The Figma MCP (<code>mcp__Figma__*</code>) reads live Figma files for pixel-accurate implementation.</p>
+          </div>
+        </details>
+        <div class="fsp-use-case">
+          <strong>FSP Use Case</strong>
+          Landing page creation: <code>/design-brief</code> → <code>/figma:figma-generate-design</code> → <code>/frontend-design</code> → live HTML in under an hour.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /modes-grid -->
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 2 — ROLE MATRIX
+════════════════════════════════════════════════════ -->
+<div id="matrix" class="matrix-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">By Role</div>
+      <h2 style="color:white;">Which Mode for Which Job?</h2>
+      <p style="color:rgba(255,255,255,0.5);">Filter by your role to see exactly which modes matter most for your day-to-day work.</p>
+    </div>
+    <div class="role-filter">
+      <button class="role-btn active" onclick="filterRole('all', this)">All Roles</button>
+      <button class="role-btn" onclick="filterRole('ops', this)">Operations</button>
+      <button class="role-btn" onclick="filterRole('sales', this)">Sales</button>
+      <button class="role-btn" onclick="filterRole('marketing', this)">Marketing</button>
+      <button class="role-btn" onclick="filterRole('finance', this)">Finance</button>
+      <button class="role-btn" onclick="filterRole('leadership', this)">Leadership</button>
+      <button class="role-btn" onclick="filterRole('dev', this)">Dev / Tech</button>
+    </div>
+    <div class="matrix-table-wrap">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Primary Modes</th>
+            <th>Best Daily Habit</th>
+            <th>Power Unlock</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-role="ops">
+            <td>⚙️ Operations</td>
+            <td><span class="matrix-dot"><span class="dot"></span>COWORK</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>PROJECTS</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>CHAT</span></td>
+            <td>Weekly SOP updates via COWORK + Skills</td>
+            <td>Automate status reports via morning-briefing loop</td>
+          </tr>
+          <tr data-role="sales">
+            <td>💼 Sales</td>
+            <td><span class="matrix-dot"><span class="dot"></span>CHAT</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>CONNECTORS</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>COWORK</span></td>
+            <td>Call prep via <code>/sales:call-prep</code> before every meeting</td>
+            <td>Lead enrichment via Nimble MCP + outreach via <code>/cold-email</code></td>
+          </tr>
+          <tr data-role="marketing">
+            <td>📣 Marketing</td>
+            <td><span class="matrix-dot"><span class="dot"></span>SKILLS</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>ARTIFACTS</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>DESIGN</span></td>
+            <td>Brand-voice checked output via <code>/brand-voice:enforce-voice</code></td>
+            <td>Full campaign pipeline: <code>/meta-ads-m4</code> + Higgsfield video generation</td>
+          </tr>
+          <tr data-role="finance">
+            <td>💰 Finance</td>
+            <td><span class="matrix-dot"><span class="dot"></span>EXCEL</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>COWORK</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>CHAT</span></td>
+            <td>Monthly spend analysis via EXCEL mode + Ramp MCP</td>
+            <td>Automated variance reports via <code>/finance:variance-analysis</code> skill</td>
+          </tr>
+          <tr data-role="leadership">
+            <td>🎯 Leadership</td>
+            <td><span class="matrix-dot"><span class="dot"></span>CHAT</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>PROJECTS</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>CONNECTORS</span></td>
+            <td>Morning briefing review (auto-generated each AM)</td>
+            <td><code>/council</code> skill — 18-perspective strategic debate for major decisions</td>
+          </tr>
+          <tr data-role="dev">
+            <td>💻 Development</td>
+            <td><span class="matrix-dot"><span class="dot"></span>CODE</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>ARTIFACTS</span> &nbsp; <span class="matrix-dot"><span class="dot"></span>PLUGINS</span></td>
+            <td><code>/gsd-do "task"</code> for every build task</td>
+            <td>IJFW Trident cross-audit: Codex + Gemini + Claude parallel review</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 3 — WORKFLOW RECIPES
+════════════════════════════════════════════════════ -->
+<div id="recipes" style="background: white; padding: 4rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Workflow Recipes</div>
+      <h2>5 High-Value FSP Workflows</h2>
+      <p>Copy-paste sequences that combine multiple Claude modes for maximum leverage.</p>
+    </div>
+    <div class="recipes-grid">
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div class="recipe-num">1</div>
+          <div>
+            <div class="recipe-title">Weekly Client Report</div>
+            <div class="recipe-subtitle">From raw notes to polished deliverable</div>
+          </div>
+        </div>
+        <div class="recipe-modes">
+          <span class="recipe-mode-tag">PROJECTS</span>
+          <span class="recipe-mode-tag">COWORK</span>
+          <span class="recipe-mode-tag">SKILLS</span>
+        </div>
+        <ol class="recipe-steps">
+          <li><span class="step-num">01</span>Open the "Client Reports" Project (has brief + template saved)</li>
+          <li><span class="step-num">02</span>Paste this week's meeting notes and KPI data</li>
+          <li><span class="step-num">03</span>Invoke <code>/brand-voice:enforce-voice</code></li>
+          <li><span class="step-num">04</span>Ask: "Write the weekly status report using the template"</li>
+          <li><span class="step-num">05</span>Export via <code>anthropic-skills:docx</code></li>
+        </ol>
+        <div class="recipe-time">⏱ ~8 minutes · saves ~45 min/week</div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div class="recipe-num">2</div>
+          <div>
+            <div class="recipe-title">Competitor Research Brief</div>
+            <div class="recipe-subtitle">Market intelligence in minutes</div>
+          </div>
+        </div>
+        <div class="recipe-modes">
+          <span class="recipe-mode-tag">CHAT</span>
+          <span class="recipe-mode-tag">CONNECTORS</span>
+          <span class="recipe-mode-tag">ARTIFACTS</span>
+        </div>
+        <ol class="recipe-steps">
+          <li><span class="step-num">01</span>Invoke <code>/competitor-intel</code> or <code>/nimble:company-deep-dive</code></li>
+          <li><span class="step-num">02</span>Provide competitor name + key research questions</li>
+          <li><span class="step-num">03</span>Nimble MCP pulls live web data automatically</li>
+          <li><span class="step-num">04</span>Ask Claude to build a comparison table Artifact</li>
+          <li><span class="step-num">05</span>Save to vault via <code>/vault-save</code> for future reference</li>
+        </ol>
+        <div class="recipe-time">⏱ ~12 minutes · replaces 2–3 hours of manual research</div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div class="recipe-num">3</div>
+          <div>
+            <div class="recipe-title">Internal SOP Creation</div>
+            <div class="recipe-subtitle">Process docs that actually get used</div>
+          </div>
+        </div>
+        <div class="recipe-modes">
+          <span class="recipe-mode-tag">COWORK</span>
+          <span class="recipe-mode-tag">SKILLS</span>
+          <span class="recipe-mode-tag">PROJECTS</span>
+        </div>
+        <ol class="recipe-steps">
+          <li><span class="step-num">01</span>Open "Internal Ops" Project with company style guide</li>
+          <li><span class="step-num">02</span>Describe the process in plain English (voice memo → transcript works)</li>
+          <li><span class="step-num">03</span>Ask: "Format this as a step-by-step SOP with decision points and warnings"</li>
+          <li><span class="step-num">04</span>Ask Claude to add a visual flowchart version (Artifacts)</li>
+          <li><span class="step-num">05</span>Export via <code>anthropic-skills:pdf</code> with TOC + page numbers</li>
+        </ol>
+        <div class="recipe-time">⏱ ~15 minutes · previously 2–4 hours</div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div class="recipe-num">4</div>
+          <div>
+            <div class="recipe-title">Data → Decision Memo</div>
+            <div class="recipe-subtitle">Raw numbers to board-ready narrative</div>
+          </div>
+        </div>
+        <div class="recipe-modes">
+          <span class="recipe-mode-tag">EXCEL</span>
+          <span class="recipe-mode-tag">CHAT</span>
+          <span class="recipe-mode-tag">COWORK</span>
+        </div>
+        <ol class="recipe-steps">
+          <li><span class="step-num">01</span>Export data from Ramp/QuickBooks/Sheets</li>
+          <li><span class="step-num">02</span>Upload to Excel Claude add-in OR paste into chat</li>
+          <li><span class="step-num">03</span>"Analyze this data. What are the top 3 insights and 2 risks?"</li>
+          <li><span class="step-num">04</span>"Now write a 1-page executive memo with recommendations"</li>
+          <li><span class="step-num">05</span>Export as polished PDF via <code>anthropic-skills:pdf</code></li>
+        </ol>
+        <div class="recipe-time">⏱ ~10 minutes · replaces half-day analyst work</div>
+      </div>
+
+      <div class="recipe-card">
+        <div class="recipe-header">
+          <div class="recipe-num">5</div>
+          <div>
+            <div class="recipe-title">Prompt → Working Tool</div>
+            <div class="recipe-subtitle">Build internal tools without a developer</div>
+          </div>
+        </div>
+        <div class="recipe-modes">
+          <span class="recipe-mode-tag">ARTIFACTS</span>
+          <span class="recipe-mode-tag">CODE</span>
+          <span class="recipe-mode-tag">PLUGINS</span>
+        </div>
+        <ol class="recipe-steps">
+          <li><span class="step-num">01</span>Describe the tool in plain English: "I need a tracker for X that does Y"</li>
+          <li><span class="step-num">02</span>Claude builds it as an Artifact (HTML with JS logic)</li>
+          <li><span class="step-num">03</span>Refine: "Add a CSV export button" / "Add dark mode"</li>
+          <li><span class="step-num">04</span>If complex: switch to Claude Code for full app with persistence</li>
+          <li><span class="step-num">05</span>Deploy via <code>/gsd-ship</code> or share as a standalone file</li>
+        </ol>
+        <div class="recipe-time">⏱ ~20–45 minutes · replaces weeks of dev time for simple tools</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 4 — FUTURE FORECASTING
+════════════════════════════════════════════════════ -->
+<div id="forecast" class="forecast-section" style="padding: 4rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Future Forecasting</div>
+      <h2>Where Claude is Going — 3 Horizons</h2>
+      <p>Understanding what's coming helps you build habits now that compound as capabilities grow.</p>
+    </div>
+    <div class="forecast-grid">
+
+      <div class="forecast-card forecast-near">
+        <div class="forecast-horizon">🟢 Near-term</div>
+        <h3>Agent-Augmented Work</h3>
+        <div class="timeframe">3–6 months · Q2–Q3 2026</div>
+        <div class="forecast-items">
+          <div class="forecast-item"><span class="forecast-icon">🤖</span><div><strong>Agent orchestration standard</strong><span>Claude managing multi-step tasks autonomously becomes the default mode, not a power-user feature</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">🔄</span><div><strong>Real-time connector edits</strong><span>Live Slack/Drive/Notion edits during conversation — Claude acts on your tools, not just talks about them</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">🎨</span><div><strong>DESIGN mode matures</strong><span>Full Figma → production code pipeline; Claude generates assets, not just wireframes</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">📊</span><div><strong>Excel write-back</strong><span>Claude doesn't just read spreadsheets — it writes back changes, updates formulas, creates new tabs</span></div></div>
+        </div>
+      </div>
+
+      <div class="forecast-card forecast-mid">
+        <div class="forecast-horizon">🔵 Mid-term</div>
+        <h3>Multi-Agent Teams</h3>
+        <div class="timeframe">6–18 months · 2026–2027</div>
+        <div class="forecast-items">
+          <div class="forecast-item"><span class="forecast-icon">👥</span><div><strong>Specialist sub-agent spawning</strong><span>Claude assigns sub-agents per task domain — one for research, one for writing, one for code review — coordinated automatically</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">🎙️</span><div><strong>Voice-first becomes mainstream</strong><span>Dictate → Claude acts, speaks back. The voice layer FSP already has (Jarvis) becomes the standard interface</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">🧠</span><div><strong>Persistent memory everywhere</strong><span>Claude remembers across all sessions without Projects setup — context follows you automatically</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">⚙️</span><div><strong>Code mode → CI/CD ownership</strong><span>Claude manages the full deployment pipeline — PR, tests, merge, deploy — with human approval gates</span></div></div>
+        </div>
+      </div>
+
+      <div class="forecast-card forecast-far">
+        <div class="forecast-horizon">🟣 Long-term</div>
+        <h3>Autonomous Business Ops</h3>
+        <div class="timeframe">18–36 months · 2027–2028</div>
+        <div class="forecast-items">
+          <div class="forecast-item"><span class="forecast-icon">🚀</span><div><strong>Fully autonomous workflows</strong><span>Claude owns recurring business processes end-to-end — reporting, outreach, analysis — with exception escalation only</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">🏢</span><div><strong>Company-trained models</strong><span>Fine-tuned on your SOPs, client history, and institutional knowledge — Claude that knows your business as well as your best employee</span></div></div>
+          <div class="forecast-item"><span class="forecast-icon">📡</span><div><strong>Embedded decision support</strong><span>AI embedded in every tool — not a separate app you open, but an always-present layer in Slack, Gmail, CRM, dashboards</span></div></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top:2rem; padding:1.5rem; background:rgba(232,113,74,0.06); border:1px solid rgba(232,113,74,0.15); border-radius:16px; text-align:center;">
+      <p style="font-size:0.875rem; color:var(--text);">
+        <strong style="color:var(--coral);">FSP Advantage:</strong> The automation stack we've already built (279 skills, 10 loops, MCP connections, IJFW memory) positions us ahead of the Near-term horizon. We're operating today at the capability level most teams won't reach until 2027.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 5 — TRACKER
+════════════════════════════════════════════════════ -->
+<div id="tracker" class="tracker-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="tracker-header">
+      <div>
+        <div class="section-tag" style="color:var(--coral-light); background:rgba(232,113,74,0.15);">Personal Tracker</div>
+        <h2 style="color:white; font-size:1.75rem; font-weight:800; margin-top:0.5rem;">Your Claude Proficiency Score</h2>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.875rem; margin-top:0.25rem;">Check off each level as you reach it. Your progress saves automatically.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+        <div class="proficiency-score">
+          <div class="score-num" id="scoreNum">0</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.7rem;margin-top:0.2rem;">/ 30</div>
+          <div class="score-label">Proficiency Points</div>
+        </div>
+        <button class="tracker-reset" onclick="resetTracker()">↺ Reset All</button>
+      </div>
+    </div>
+    <div class="tracker-grid" id="trackerGrid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 6 — FSP ECOSYSTEM
+════════════════════════════════════════════════════ -->
+<div id="ecosystem" class="ecosystem-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">FSP Custom Stack</div>
+      <h2>Your Claude Ecosystem</h2>
+      <p>What's already installed and running for you — the custom automation layer built on top of Claude's 10 modes.</p>
+    </div>
+
+    <div class="ecosystem-tabs">
+      <button class="eco-tab active" onclick="showEcoPanel('skills', this)">🎯 279 Skills</button>
+      <button class="eco-tab" onclick="showEcoPanel('loops', this)">🔄 Auto Loops</button>
+      <button class="eco-tab" onclick="showEcoPanel('connections', this)">🔗 Connections &amp; Hooks</button>
+      <button class="eco-tab" onclick="showEcoPanel('howto', this)">📖 How to Plug In</button>
+    </div>
+
+    <!-- SKILLS PANEL -->
+    <div class="eco-panel active" id="panel-skills">
+      <input type="text" class="skills-search" id="skillSearch" placeholder="Search skills... (e.g. 'email', 'competitor', 'video')" oninput="filterSkills(this.value)">
+      <div class="skill-category-filter" id="catFilter">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">All</button>
+        <button class="cat-btn" onclick="filterCategory('creative', this)">🎬 Creative</button>
+        <button class="cat-btn" onclick="filterCategory('marketing', this)">📣 Marketing</button>
+        <button class="cat-btn" onclick="filterCategory('cro', this)">📈 CRO</button>
+        <button class="cat-btn" onclick="filterCategory('research', this)">🔍 Research</button>
+        <button class="cat-btn" onclick="filterCategory('dev', this)">💻 Dev</button>
+        <button class="cat-btn" onclick="filterCategory('productivity', this)">⚡ Productivity</button>
+        <button class="cat-btn" onclick="filterCategory('ai', this)">🤖 AI Strategy</button>
+        <button class="cat-btn" onclick="filterCategory('docs', this)">📄 Docs</button>
+      </div>
+      <div class="skills-grid" id="skillsGrid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- LOOPS PANEL -->
+    <div class="eco-panel" id="panel-loops">
+      <p style="margin-bottom:1.5rem;color:var(--muted);font-size:0.875rem;">These tasks run automatically on schedule — Claude is working for FSP even when no one is at their desk.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">5:00 AM</div>
+          <div class="timeline-dot" style="background:#F59E0B;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">📊 Morning Briefing</div>
+            <div class="timeline-desc">Pulls Gmail, Google Calendar, and priority context → generates daily briefing doc saved to <code>Documents/Claude Development/Daily Briefings/</code></div>
+            <span class="timeline-freq">Daily</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">All day</div>
+          <div class="timeline-dot" style="background:#3B82F6;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">📬 Email Triage + Communication Review</div>
+            <div class="timeline-desc">Reviews Gmail + Slack + iMessage — classifies by priority, flags action items, generates triage report</div>
+            <span class="timeline-freq">Every 3 hours</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Ongoing</div>
+          <div class="timeline-dot" style="background:#8B5CF6;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">📅 Calendar Queue Writer</div>
+            <div class="timeline-desc">Maintains a running context queue of upcoming meetings and deadlines for use in briefings and decision support</div>
+            <span class="timeline-freq">Continuous</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">6:00 PM</div>
+          <div class="timeline-dot" style="background:#10B981;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">🌆 Evening Briefing</div>
+            <div class="timeline-desc">End-of-day summary, tomorrow's prep, outstanding items. Saved to <code>Documents/Claude Development/Evening Briefings/</code></div>
+            <span class="timeline-freq">Daily</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">9:00 PM</div>
+          <div class="timeline-dot" style="background:#E8714A;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">📋 Daily Review</div>
+            <div class="timeline-desc">Full day activity review, output summary, session trail analysis. Saved to <code>Documents/Claude Development/Daily Reviews/</code></div>
+            <span class="timeline-freq">Daily</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Ongoing</div>
+          <div class="timeline-dot" style="background:#EC4899;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">🚨 Supervisor Alerts</div>
+            <div class="timeline-desc">Monitoring and alert triggers — fires when defined conditions are met across any connected data source</div>
+            <span class="timeline-freq">Event-driven</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Weekly</div>
+          <div class="timeline-dot" style="background:#14B8A6;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">📆 Weekly Review</div>
+            <div class="timeline-desc">Week summary across all activity, priority recommendations, trend analysis</div>
+            <span class="timeline-freq">Weekly</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Monthly</div>
+          <div class="timeline-dot" style="background:#6366F1;"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">📈 Monthly Review + CRM Check-in</div>
+            <div class="timeline-desc">Monthly trend analysis, strategic review, Frappe CRM integration and weekly/monthly report wiring</div>
+            <span class="timeline-freq">Monthly</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTIONS PANEL -->
+    <div class="eco-panel" id="panel-connections">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1.25rem;color:var(--dark);">Active MCP Connections</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2.5rem;">
+        <div style="background:#EFF6FF;border:1px solid #BAE6FD;border-radius:12px;padding:1.25rem;">
+          <div style="font-size:0.65rem;font-weight:700;color:#2563EB;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">🔁 n8n Workflow Automation</div>
+          <p style="font-size:0.82rem;color:var(--text);margin-bottom:0.5rem;">Claude can trigger, monitor, and chain n8n workflows. Build automations in n8n → invoke them conversationally via Claude.</p>
+          <code style="font-size:0.7rem;color:#1D4ED8;background:#DBEAFE;padding:0.2rem 0.5rem;border-radius:4px;">enterpriseact.app.n8n.cloud</code>
+        </div>
+        <div style="background:#F0FDF4;border:1px solid #A7F3D0;border-radius:12px;padding:1.25rem;">
+          <div style="font-size:0.65rem;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">🌐 Nimble Web Intelligence</div>
+          <p style="font-size:0.82rem;color:var(--text);margin-bottom:0.5rem;">Real-time web scraping, company research, lead enrichment, competitor monitoring. 13 skills wired at <code>~/.agents/skills/</code>.</p>
+          <code style="font-size:0.7rem;color:#065F46;background:#DCFCE7;padding:0.2rem 0.5rem;border-radius:4px;">mcp.nimbleway.com</code>
+        </div>
+        <div style="background:#FAF5FF;border:1px solid #DDD6FE;border-radius:12px;padding:1.25rem;">
+          <div style="font-size:0.65rem;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">🧠 IJFW Cross-Session Memory</div>
+          <p style="font-size:0.82rem;color:var(--text);margin-bottom:0.5rem;">Persistent memory across all Claude conversations. 1,572 things remembered. Context survives session restarts, model changes, and compaction.</p>
+          <code style="font-size:0.7rem;color:#6D28D9;background:#EDE9FE;padding:0.2rem 0.5rem;border-radius:4px;">~/.ijfw/memory/</code>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--dark);">Hook Automation — What Fires Automatically</h3>
+      <div class="flow-diagram">
+        <div style="margin-bottom:1.5rem;">
+          <div class="flow-row">
+            <div class="flow-node flow-user">👤 You type a prompt</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-hook">fsp-prompt-quality.sh</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-hook">skill-router.sh</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-claude">🤖 Claude processes</div>
+          </div>
+          <div class="flow-row" style="margin-top:0.75rem;">
+            <div class="flow-node flow-user">🔧 Claude uses a tool</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-hook">haiku-enforcer.sh</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-hook">codex-review.sh</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-hook">gsd-context-monitor.js</div>
+          </div>
+          <div class="flow-row" style="margin-top:0.75rem;">
+            <div class="flow-node flow-claude">✅ Claude finishes</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-out">🔔 ElevenLabs Jarvis voice alert</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node flow-out">📁 Output saved automatically</div>
+          </div>
+        </div>
+        <table class="hooks-table">
+          <thead><tr><th>Trigger</th><th>Hook</th><th>What it does</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>Session starts</td><td><code>gsd-check-update.js</code></td><td>Checks GSD framework for updates</td><td>Always current</td></tr>
+            <tr><td>Session starts</td><td><code>gsd-session-state.sh</code></td><td>Loads prior session context + state</td><td>Continuity</td></tr>
+            <tr><td>Prompt submitted</td><td><code>fsp-prompt-quality.sh</code></td><td>Quality gates — blocks low-quality prompts</td><td>Better outputs</td></tr>
+            <tr><td>Prompt submitted</td><td><code>skill-router.sh</code></td><td>Auto-suggests the right skill for the task</td><td>Faster start</td></tr>
+            <tr><td>Before Agent call</td><td><code>haiku-enforcer.sh</code></td><td>Forces Haiku model on routine subagents</td><td>~70% cost savings</td></tr>
+            <tr><td>After tool use</td><td><code>gsd-context-monitor.js</code></td><td>Monitors context window fill level</td><td>Prevents overrun</td></tr>
+            <tr><td>After tool use</td><td><code>codex-review.sh</code></td><td>Auto-triggers Codex cross-review on code changes</td><td>Code quality</td></tr>
+            <tr><td>Claude stops</td><td><code>notify/stop_hook.sh</code></td><td>ElevenLabs Jarvis voice notification</td><td>Hands-free awareness</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- HOW TO PLUG IN PANEL -->
+    <div class="eco-panel" id="panel-howto">
+      <div class="howto-cards">
+        <div class="howto-card">
+          <div class="howto-step-num">Step 01</div>
+          <h4>Invoke any skill</h4>
+          <p>In Claude Code terminal, type <code>/skill-name</code> and press Enter. The skill router auto-suggests — or type <code>/</code> to browse all 279. Each skill has its own instructions that activate automatically.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step-num">Step 02</div>
+          <h4>Read your morning briefing</h4>
+          <p>Every morning a briefing is auto-generated. Find it at <code>Documents/Claude Development/Daily Briefings/[date].md</code>. Open in any text editor or Obsidian. It has your email summary, calendar, and priorities for the day.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step-num">Step 03</div>
+          <h4>Run a research sprint</h4>
+          <p>For company or market research, use <code>/nimble:company-deep-dive</code> or <code>/competitor-intel</code>. Nimble pulls live web data automatically — no manual searching. Results arrive in 60–90 seconds.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step-num">Step 04</div>
+          <h4>Save to the knowledge vault</h4>
+          <p>After any research, meeting, or decision worth keeping, use <code>/vault-save</code>. This stores it in the Tolaria vault with semantic indexing — Claude can retrieve it automatically in future sessions via <code>/vault-query</code>.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step-num">Step 05</div>
+          <h4>Trigger a workflow</h4>
+          <p>For complex multi-step work, use <code>/gsd-do "[task description]"</code>. GSD plans, executes, and verifies autonomously. For any build task, this is the right entry point — not a bare prompt.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step-num">Step 06</div>
+          <h4>Add a new recurring task</h4>
+          <p>Use <code>/anthropic-skills:schedule</code> or speak to Mark to add a new scheduled automation. All new tasks start disabled (<code>enabled: false</code>) until explicitly activated — nothing runs without approval.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+  SECTION 7 — QUICK REFERENCE
+════════════════════════════════════════════════════ -->
+<div id="quickref" class="quickref-section" style="padding:4rem 2rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="section-tag">Quick Reference</div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:var(--dark);margin-top:0.5rem;">Desk Reference Card</h2>
+        <p style="color:var(--muted);font-size:0.875rem;">Print this and keep it visible. One prompt per mode to get started today.</p>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ Print Reference Card</button>
+    </div>
+    <div style="overflow-x:auto;border-radius:16px;">
+      <table class="quickref-table">
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>One-Line Summary</th>
+            <th>Best Starter Prompt</th>
+            <th>FSP Shortcut</th>
+            <th>Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>💬 Chat</td><td>Think through problems, decide, research</td><td>"Help me think through [problem]. What are the key factors?"</td><td>Claude.ai or terminal</td><td><span class="mode-badge badge-starter">Starter</span></td></tr>
+          <tr><td>📁 Projects</td><td>Persistent context for recurring work</td><td>Create a Project, add your company overview as context</td><td>claude.ai → Projects tab</td><td><span class="mode-badge badge-starter">Starter</span></td></tr>
+          <tr><td>🔧 Artifacts</td><td>Build working tools inside chat</td><td>"Build me a [tracker/calculator/dashboard] for [use case]"</td><td>Any Claude.ai chat</td><td><span class="mode-badge badge-power">Power</span></td></tr>
+          <tr><td>📄 Cowork</td><td>Finished Word/PDF/Excel docs</td><td>"Write a status report based on these notes: [paste]"</td><td><code>anthropic-skills:pdf/docx</code></td><td><span class="mode-badge badge-starter">Starter</span></td></tr>
+          <tr><td>⚙️ Skills</td><td>Teach Claude your voice and rules</td><td><code>/brand-voice:enforce-voice</code> before any content creation</td><td><code>/skill-name</code> in terminal</td><td><span class="mode-badge badge-power">Power</span></td></tr>
+          <tr><td>🔗 Connectors</td><td>Live access to your apps</td><td>"Search my Gmail for emails from [X] this week"</td><td>Gmail/Calendar MCP wired</td><td><span class="mode-badge badge-power">Power</span></td></tr>
+          <tr><td>🔌 Plugins</td><td>Ready-made workflow commands</td><td>Type <code>/</code> to browse · <code>/marketing:campaign-plan</code></td><td>All 279 skills in terminal</td><td><span class="mode-badge badge-power">Power</span></td></tr>
+          <tr><td>📊 Excel</td><td>Analyze real spreadsheet formulas</td><td>"Analyze this data and tell me the top 3 insights"</td><td>Excel Add-in or <code>:xlsx</code> skill</td><td><span class="mode-badge badge-starter">Starter</span></td></tr>
+          <tr><td>💻 Code</td><td>Build and ship software</td><td><code>/gsd-do "build [X] that does [Y]"</code></td><td>Claude Code terminal</td><td><span class="mode-badge badge-pro">Pro</span></td></tr>
+          <tr><td>🎨 Design</td><td>Layouts, wireframes, brand systems</td><td><code>/design-brief</code> → <code>/figma:figma-generate-design</code></td><td>Figma MCP wired</td><td><span class="mode-badge badge-pro">Pro</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built for <strong>Full Service Pros</strong> · Claude Mastery Guide · May 2026 · <strong>FSP Internal Use Only</strong></p>
+  <p style="margin-top:0.4rem;">Proficiency progress saves in your browser · Print with Cmd+P for desk reference</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+  JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+// ─── SANITIZER (prevent XSS via data strings) ───
+function esc(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ─── localStorage wrapper (Safari private mode throws) ───
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k,v) { try { localStorage.setItem(k,v); } catch(e) {} },
+  remove(k) { try { localStorage.removeItem(k); } catch(e) {} }
+};
+
+// ─── LEVEL TOGGLE ───
+function setLevel(level, btn) {
+  document.documentElement.setAttribute('data-level', level);
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─── ROLE FILTER ───
+function filterRole(role, btn) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.matrix-table tr[data-role]').forEach(row => {
+    if (role === 'all' || row.dataset.role === role) {
+      row.classList.remove('hidden');
+    } else {
+      row.classList.add('hidden');
+    }
+  });
+}
+
+// ─── ECOSYSTEM TABS ───
+function showEcoPanel(id, btn) {
+  document.querySelectorAll('.eco-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.eco-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+// ─── SKILLS DATA ───
+const skills = [
+  // Creative & Video
+  {cmd:'/01-cinematic', name:'Cinematic Video', desc:'AI cinematic scene generation', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/seedance-auto-generate', name:'Seedance Auto', desc:'Automated AI video generation via Seedance 2.0', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/higgsfield-generate', name:'Higgsfield Generate', desc:'Higgsfield AI video creation', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/koda-storyboard', name:'Koda Storyboard', desc:'AI-powered storyboard creation', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/koda-script', name:'Koda Script', desc:'Video script writing with Koda', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/ugc-video-auto', name:'UGC Video Auto', desc:'Automated UGC-style video generation', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/ad-creative', name:'Ad Creative', desc:'Generate ad creatives across formats', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  {cmd:'/hyperframes', name:'Hyperframes', desc:'HTML-to-video Meta ad rendering', cat:'creative', color:'#FFF7ED', tc:'#C85A35'},
+  // Marketing
+  {cmd:'/meta-ads-m4', name:'Meta Ads M4', desc:'Full Meta advertising campaign generation', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/cold-email', name:'Cold Email', desc:'High-converting cold outreach sequences', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/email-sequence', name:'Email Sequence', desc:'Multi-step email nurture sequences', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/seo-audit', name:'SEO Audit', desc:'Comprehensive SEO analysis and recommendations', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/paid-ads', name:'Paid Ads', desc:'Paid advertising strategy and copy', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/content-strategy', name:'Content Strategy', desc:'Full content marketing strategy', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/social-content', name:'Social Content', desc:'Social media content at scale', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  {cmd:'/programmatic-seo', name:'Programmatic SEO', desc:'Scaled SEO content generation', cat:'marketing', color:'#EFF6FF', tc:'#1D4ED8'},
+  // CRO
+  {cmd:'/onboarding-cro', name:'Onboarding CRO', desc:'Optimize user onboarding conversion', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  {cmd:'/page-cro', name:'Page CRO', desc:'Landing page conversion optimization', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  {cmd:'/signup-flow-cro', name:'Signup Flow CRO', desc:'Optimize signup/registration flows', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  {cmd:'/paywall-upgrade-cro', name:'Paywall CRO', desc:'Upgrade and paywall conversion', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  {cmd:'/popup-cro', name:'Popup CRO', desc:'Popup and modal optimization', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  {cmd:'/form-cro', name:'Form CRO', desc:'Form completion rate optimization', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  {cmd:'/ab-test-setup', name:'A/B Test Setup', desc:'Design and implement A/B tests', cat:'cro', color:'#ECFDF5', tc:'#059669'},
+  // Research
+  {cmd:'/competitor-intel', name:'Competitor Intel', desc:'Deep competitive intelligence research', cat:'research', color:'#FAF5FF', tc:'#7C3AED'},
+  {cmd:'/competitor-positioning', name:'Competitor Positioning', desc:'Competitive positioning analysis', cat:'research', color:'#FAF5FF', tc:'#7C3AED'},
+  {cmd:'/autoresearch-anything', name:'AutoResearch', desc:'Autonomous research on any topic', cat:'research', color:'#FAF5FF', tc:'#7C3AED'},
+  {cmd:'/nimble:company-deep-dive', name:'Nimble Company Deep Dive', desc:'Live web research on any company', cat:'research', color:'#FAF5FF', tc:'#7C3AED'},
+  {cmd:'/nimble:market-finder', name:'Nimble Market Finder', desc:'Market opportunity discovery', cat:'research', color:'#FAF5FF', tc:'#7C3AED'},
+  {cmd:'/customer-research', name:'Customer Research', desc:'Customer insight and persona research', cat:'research', color:'#FAF5FF', tc:'#7C3AED'},
+  // Dev
+  {cmd:'/backend-development', name:'Backend Development', desc:'Full backend feature implementation', cat:'dev', color:'#F8FAFC', tc:'#1E293B'},
+  {cmd:'/test-driven-development', name:'TDD', desc:'Test-driven development workflow', cat:'dev', color:'#F8FAFC', tc:'#1E293B'},
+  {cmd:'/spec-driven-development', name:'Spec-Driven Dev', desc:'Build from spec to implementation', cat:'dev', color:'#F8FAFC', tc:'#1E293B'},
+  {cmd:'/gsd-do', name:'GSD Execute', desc:'Plan → execute → verify any task', cat:'dev', color:'#F8FAFC', tc:'#1E293B'},
+  {cmd:'/codex:rescue', name:'Codex Rescue', desc:'Unstick Claude Code when blocked', cat:'dev', color:'#F8FAFC', tc:'#1E293B'},
+  {cmd:'/security-and-hardening', name:'Security Hardening', desc:'Security review and hardening', cat:'dev', color:'#F8FAFC', tc:'#1E293B'},
+  // Productivity
+  {cmd:'/vault-save', name:'Vault Save', desc:'Save anything to the knowledge vault', cat:'productivity', color:'#FEFCE8', tc:'#92400E'},
+  {cmd:'/vault-query', name:'Vault Query', desc:'Retrieve from the knowledge vault', cat:'productivity', color:'#FEFCE8', tc:'#92400E'},
+  {cmd:'/sync-second-brain', name:'Sync Second Brain', desc:'Sync Gmail, Slack, Notes, Drive, iMessage', cat:'productivity', color:'#FEFCE8', tc:'#92400E'},
+  {cmd:'/planning-and-task-breakdown', name:'Planning', desc:'Structured project and task planning', cat:'productivity', color:'#FEFCE8', tc:'#92400E'},
+  {cmd:'/processize', name:'Processize', desc:'Turn any workflow into a documented process', cat:'productivity', color:'#FEFCE8', tc:'#92400E'},
+  {cmd:'/meeting-prep', name:'Meeting Prep', desc:'Pre-meeting research and briefing', cat:'productivity', color:'#FEFCE8', tc:'#92400E'},
+  // AI Strategy
+  {cmd:'/council', name:'Council', desc:'18-persona strategic debate for decisions', cat:'ai', color:'#FDF4FF', tc:'#7C3AED'},
+  {cmd:'/agentic-workflow-builder', name:'Agentic Workflow Builder', desc:'Design and build agentic automation', cat:'ai', color:'#FDF4FF', tc:'#7C3AED'},
+  {cmd:'/multimodal-rag', name:'Multimodal RAG', desc:'Retrieval-augmented generation setup', cat:'ai', color:'#FDF4FF', tc:'#7C3AED'},
+  {cmd:'/context-engineering', name:'Context Engineering', desc:'Optimize prompts and context for better AI output', cat:'ai', color:'#FDF4FF', tc:'#7C3AED'},
+  {cmd:'/ijfw:cross-audit', name:'IJFW Cross Audit', desc:'Codex + Gemini + Claude parallel review', cat:'ai', color:'#FDF4FF', tc:'#7C3AED'},
+  // Docs
+  {cmd:'/anthropic-skills:pdf', name:'PDF Generator', desc:'Polished PDFs with TOC and formatting', cat:'docs', color:'#F0FDF4', tc:'#059669'},
+  {cmd:'/anthropic-skills:docx', name:'Word Doc Generator', desc:'Finished Word documents', cat:'docs', color:'#F0FDF4', tc:'#059669'},
+  {cmd:'/anthropic-skills:pptx', name:'PowerPoint Generator', desc:'Presentation decks from prompt', cat:'docs', color:'#F0FDF4', tc:'#059669'},
+  {cmd:'/anthropic-skills:xlsx', name:'Excel Generator', desc:'Formatted Excel workbooks', cat:'docs', color:'#F0FDF4', tc:'#059669'},
+  {cmd:'/refero-design', name:'Refero Design', desc:'Find reference UI screens', cat:'docs', color:'#F0FDF4', tc:'#059669'},
+  {cmd:'/mermaidjs-v11', name:'Mermaid Diagrams', desc:'Generate diagrams and flowcharts', cat:'docs', color:'#F0FDF4', tc:'#059669'},
+];
+
+function renderSkills(filtered) {
+  const grid = document.getElementById('skillsGrid');
+  grid.innerHTML = filtered.map(s => `
+    <div class="skill-card" data-cat="${esc(s.cat)}" data-name="${esc(s.name.toLowerCase())}" data-cmd="${esc(s.cmd.toLowerCase())}">
+      <div class="skill-cmd">${esc(s.cmd)}</div>
+      <div class="skill-name">${esc(s.name)}</div>
+      <div class="skill-desc">${esc(s.desc)}</div>
+      <span class="skill-cat-tag" style="background:${esc(s.color)};color:${esc(s.tc)};">${esc(s.cat)}</span>
+    </div>
+  `).join('');
+}
+
+renderSkills(skills);
+
+let activeCategory = 'all';
+let activeSearch = '';
+
+function filterSkills(query) {
+  activeSearch = query.toLowerCase();
+  applySkillFilter();
+}
+
+function filterCategory(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applySkillFilter();
+}
+
+function applySkillFilter() {
+  document.querySelectorAll('.skill-card').forEach(card => {
+    const matchCat = activeCategory === 'all' || card.dataset.cat === activeCategory;
+    const matchSearch = !activeSearch || card.dataset.name.includes(activeSearch) || card.dataset.cmd.includes(activeSearch);
+    card.classList.toggle('hidden', !(matchCat && matchSearch));
+  });
+}
+
+// ─── TRACKER ───
+const modes = ['Chat','Projects','Artifacts','Cowork','Skills','Connectors','Plugins','Excel','Code','Design'];
+const checks = ['Tried at least once','Use it weekly with a saved prompt','Built a workflow recipe around it'];
+
+function renderTracker() {
+  const grid = document.getElementById('trackerGrid');
+  grid.innerHTML = modes.map((mode, mi) => `
+    <div class="tracker-card">
+      <div class="tracker-mode">${esc(mode)}</div>
+      <div class="tracker-checks">
+        ${checks.map((check, ci) => {
+          const key = `tracker_${mi}_${ci}`;
+          const checked = store.get(key) === '1' ? 'checked' : '';
+          const id = `chk_${mi}_${ci}`;
+          return `<div class="tracker-check">
+            <input type="checkbox" id="${id}" ${checked} onchange="updateTracker('${key}', this.checked)">
+            <label for="${id}">${esc(check)}</label>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateScore();
+}
+
+function updateTracker(key, checked) {
+  store.set(key, checked ? '1' : '0');
+  updateScore();
+}
+
+function updateScore() {
+  let score = 0;
+  modes.forEach((_, mi) => {
+    checks.forEach((__, ci) => {
+      if (store.get(`tracker_${mi}_${ci}`) === '1') score++;
+    });
+  });
+  document.getElementById('scoreNum').textContent = score;
+}
+
+function resetTracker() {
+  if (!confirm('Reset all progress?')) return;
+  modes.forEach((_, mi) => {
+    checks.forEach((__, ci) => store.remove(`tracker_${mi}_${ci}`));
+  });
+  renderTracker();
+}
+
+renderTracker();
+</script>
+</body>
+</html>
